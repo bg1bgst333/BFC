@@ -36,9 +36,11 @@ class CMultiViewItemsPanel : public CUserControl {
 		virtual BOOL Insert(int iIndex, const tstring& tstrKey, LPCTSTR lpctszWindowName, int x, int y, int iWidth, int iHeight, HINSTANCE hInstance);	// アイテムを挿入する関数Insert.
 		virtual BOOL Remove();	// アイテムを末尾から削除する関数Remove.
 		virtual BOOL Delete(int iIndex);	// アイテムを削除する関数Delete.
+		virtual BOOL Delete(const tstring& tstrKey);	// アイテムを削除する関数Delete.(キー指定バージョン.)
 		virtual void RemoveAll();	// 全てのアイテムを削除する関数RemoveAll.
 		virtual size_t GetSize();	// アイテムの数を返す関数GetSize.
 		virtual CMultiViewItem* Get(int iIndex);	// アイテムを取得する関数Get.
+		virtual CMultiViewItem* Get(const tstring& tstrKey);	// アイテムを取得する関数Get.(キー指定バージョン.)
 		virtual int OnCreate(HWND hwnd, LPCREATESTRUCT lpCreateStruct);	// ウィンドウの作成が開始された時.
 		virtual void OnDestroy();	// ウィンドウが破棄された時.
 		virtual void OnSize(UINT nType, int cx, int cy);	// ウィンドウのサイズが変更された時.
@@ -46,4 +48,4 @@ class CMultiViewItemsPanel : public CUserControl {
 
 };
 
-#endif
+#endif
