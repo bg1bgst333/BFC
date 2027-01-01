@@ -3,7 +3,7 @@
 #include "Sprite.h"	// CSprite
 
 // コンストラクタCSprite()
-CSprite::CSprite(){
+CSprite::CSprite() {
 
 	// メンバの初期化.
 	m_x = 0;	// m_xを0で初期化.
@@ -12,15 +12,15 @@ CSprite::CSprite(){
 }
 
 // デストラクタ~CSprite()
-CSprite::~CSprite(){
+CSprite::~CSprite() {
 
 }
 
 // 画像読込関数Load.
-BOOL CSprite::Load(HINSTANCE hInstance, LPCTSTR lpctszFileName){
+BOOL CSprite::Load(HINSTANCE hInstance, LPCTSTR lpctszFileName) {
 
 	// CBitmap::LoadImageでファイルから画像をロード.
-	if (!m_Bitmap.LoadImage(hInstance, lpctszFileName, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE)){	// LR_LOADFROMFILEでlpctszFileNameのパスからロード.
+	if (!m_Bitmap.LoadImage(hInstance, lpctszFileName, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE)) {	// LR_LOADFROMFILEでlpctszFileNameのパスからロード.
 
 		// ロード失敗
 		return FALSE;	// FALSEを返して呼び出し元に失敗を伝える.
@@ -69,10 +69,10 @@ BOOL CSprite::Load(HINSTANCE hInstance, LPCTSTR lpctszFileName){
 }
 
 // マスク画像読込関数LoadMask.
-BOOL CSprite::LoadMask(HINSTANCE hInstance, LPCTSTR lpctszFileName){
+BOOL CSprite::LoadMask(HINSTANCE hInstance, LPCTSTR lpctszFileName) {
 
 	// CBitmap::LoadImageでマスク画像をロード.
-	if (!m_Mask.LoadImage(hInstance, lpctszFileName, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE)){	// LR_LOADFROMFILEでlpctszFileNameのパスからロード.
+	if (!m_Mask.LoadImage(hInstance, lpctszFileName, IMAGE_BITMAP, 0, 0, LR_LOADFROMFILE)) {	// LR_LOADFROMFILEでlpctszFileNameのパスからロード.
 
 		// ロード失敗
 		return FALSE;	// FALSEを返して呼び出し元に失敗を伝える.
@@ -82,7 +82,7 @@ BOOL CSprite::LoadMask(HINSTANCE hInstance, LPCTSTR lpctszFileName){
 	// マスクの幅・高さを取得し, 本体のスプライトと一致するか確認.
 	BITMAP bm = {0};	// ビットマップ情報を格納するBITMAP構造体bm.
 	GetObject((HBITMAP)m_Mask, sizeof(BITMAP), &bm);	// GetObjectでbmに幅・高さを格納.
-	if (bm.bmWidth != m_iWidth || bm.bmHeight != m_iHeight){	// 幅または高さが本体と違う場合.
+	if (bm.bmWidth != m_iWidth || bm.bmHeight != m_iHeight) {	// 幅または高さが本体と違う場合.
 
 		// サイズ不一致
 		return FALSE;	// FALSEを返して呼び出し元に失敗を伝える.
@@ -126,7 +126,7 @@ void CSprite::DrawMasked(HDC hDC) {
 
 }
 // 描画関数Draw.
-void CSprite::Draw(HDC hDC){
+void CSprite::Draw(HDC hDC) {
 
 	// 描画元のメモリDCを作成し, ビットマップを選択.
 	HDC hMemDC = CreateCompatibleDC(hDC);	// CreateCompatibleDCでhDCと互換のメモリDCを作成.
@@ -142,7 +142,7 @@ void CSprite::Draw(HDC hDC){
 }
 
 // 幅取得関数GetWidth.
-int CSprite::GetWidth(){
+int CSprite::GetWidth() {
 
 	// Loadで取得してキャッシュしておいた幅を返す.
 	return m_iWidth;	// m_iWidthを返す.
@@ -150,7 +150,7 @@ int CSprite::GetWidth(){
 }
 
 // 高さ取得関数GetHeight.
-int CSprite::GetHeight(){
+int CSprite::GetHeight() {
 
 	// Loadで取得してキャッシュしておいた高さを返す.
 	return m_iHeight;	// m_iHeightを返す.

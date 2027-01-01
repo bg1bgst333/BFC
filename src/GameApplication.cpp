@@ -3,7 +3,7 @@
 #include "GameApplication.h"	// CGameApplication
 
 // コンストラクタCGameApplication
-CGameApplication::CGameApplication() : CGraphicalApplication(){
+CGameApplication::CGameApplication() : CGraphicalApplication() {
 
 	// 初期化.
 	m_x = 0;
@@ -15,10 +15,10 @@ CGameApplication::CGameApplication() : CGraphicalApplication(){
 }
 
 // 終了処理関数ExitInstance.
-int CGameApplication::ExitInstance(){
+int CGameApplication::ExitInstance() {
 
 	// ブラシの後始末.
-	if (m_hbrBackground != NULL){	// m_hbrBackgroundがNULLでない場合.(作成済みの場合.)
+	if (m_hbrBackground != NULL) {	// m_hbrBackgroundがNULLでない場合.(作成済みの場合.)
 
 		// ブラシの破棄
 		DeleteObject(m_hbrBackground);	// DeleteObjectでm_hbrBackgroundを破棄.
@@ -33,7 +33,7 @@ int CGameApplication::ExitInstance(){
 }
 
 // メインループ処理関数MainProc.
-void CGameApplication::MainProc(){
+void CGameApplication::MainProc() {
 
 	// 入力処理
 	Input();
@@ -47,26 +47,26 @@ void CGameApplication::MainProc(){
 }
 
 // 入力処理関数Input.
-void CGameApplication::Input(){
+void CGameApplication::Input() {
 
 	// キー入力で描画位置を動かす.
-	if (GetAsyncKeyState(VK_LEFT) & 0x8000){
+	if (GetAsyncKeyState(VK_LEFT) & 0x8000) {
 		m_x -= 1;
 	}
-	if (GetAsyncKeyState(VK_RIGHT) & 0x8000){
+	if (GetAsyncKeyState(VK_RIGHT) & 0x8000) {
 		m_x += 1;
 	}
-	if (GetAsyncKeyState(VK_UP) & 0x8000){
+	if (GetAsyncKeyState(VK_UP) & 0x8000) {
 		m_y -= 1;
 	}
-	if (GetAsyncKeyState(VK_DOWN) & 0x8000){
+	if (GetAsyncKeyState(VK_DOWN) & 0x8000) {
 		m_y += 1;
 	}
 
 }
 
 // ロジック処理関数Logic.
-void CGameApplication::Logic(){
+void CGameApplication::Logic() {
 
 	// クライアント領域のサイズ取得.
 	RECT rc = {0};
@@ -77,31 +77,31 @@ void CGameApplication::Logic(){
 	m_y += m_vy;
 
 	// 画面端で跳ねる.
-	if (m_x < 0 || m_x > rc.right - rc.left - 50){
+	if (m_x < 0 || m_x > rc.right - rc.left - 50) {
 		m_vx = -m_vx;
 	}
-	if (m_y < 0 || m_y > rc.bottom - rc.top - 25){
+	if (m_y < 0 || m_y > rc.bottom - rc.top - 25) {
 		m_vy = -m_vy;
 	}
 
 }
 
 // 描画処理関数Render.
-void CGameApplication::Render(){
+void CGameApplication::Render() {
 
 	// クライアント領域のサイズ取得.
 	RECT rc = {0};
 	GetClientRect(m_pMainWnd->m_hWnd, &rc);
 
 	// ウィンドウがリサイズされてバックバッファのサイズと合わなくなっていたら, 作り直す.
-	if (rc.right - rc.left != m_iBackBufferWidth || rc.bottom - rc.top != m_iBackBufferHeight){
+	if (rc.right - rc.left != m_iBackBufferWidth || rc.bottom - rc.top != m_iBackBufferHeight) {
 		DestroyBackBuffer();	// DestroyBackBufferで古いバックバッファを破棄.
 		CreateBackBuffer();	// CreateBackBufferで新しいサイズのバックバッファを作成.
 	}
 
 	// バックバッファを背景色で塗りつぶす.(前フレームの描画を消す.)
 	// 白のままだとTransparentBltで白を透過してもBitBltとの見た目の違いが分からないため, 水色で塗りつぶす.
-	if (m_hbrBackground == NULL){	// まだ作成していない場合.
+	if (m_hbrBackground == NULL) {	// まだ作成していない場合.
 		m_hbrBackground = CreateSolidBrush(RGB(200, 220, 255));	// CreateSolidBrushで水色のブラシを作成.(ExitInstanceでDeleteObjectする.)
 	}
 	FillRect(m_hBackBufferDC, &rc, m_hbrBackground);
