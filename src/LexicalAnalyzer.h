@@ -25,11 +25,12 @@ class CLexicalAnalyzer {
 
 		// privateメンバ変数
 		tstring m_tstrSourceFileName;	// ソースファイル名
-		std::vector<tstring> m_vectstrTokenList;	// トークンリスト
 
 	// publicメンバ
 	public:
 
+		// publicメンバ変数
+		std::vector<tstring> m_vectstrTokenList;	// トークンリスト
 		// publicメンバ関数
 		BOOL Analyze(tstring tstrSourceFileName);	// 解析を実行するメンバ関数Analyze.
 
